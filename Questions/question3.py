@@ -13,14 +13,13 @@ from scipy.stats import norm
 import matplotlib.pyplot as plt
 import platform
 
-
+#create a file path to the csv file
 file_path = '../boardgames1.csv'
-
+#read the file path as a pandas data frame
 data_df = pd.read_csv(file_path)
 
-uniq_years = data_df['yearpublished'].unique()
-
-
+#separate the weights by their decade/time period using conditionals and pd.loc. 
+#the decade/time period is shown as the two numbers in the ".between(x,y)" condition
 bc_weights = data_df.loc[data_df['yearpublished']<=0,'avgweight']
 firsts_weights = data_df.loc[data_df['yearpublished'].between(1,1500),'avgweight']
 seconds_weights = data_df.loc[data_df['yearpublished'].between(1501,1899),'avgweight']
@@ -37,16 +36,17 @@ nineties_weights = data_df.loc[data_df['yearpublished'].between(1990,1999),'avgw
 twothousands_weights = data_df.loc[data_df['yearpublished'].between(2000,2009),'avgweight']
 twentytens_weights = data_df.loc[data_df['yearpublished'].between(2010,2019),'avgweight']
 twentytwenties_weights = data_df.loc[data_df['yearpublished']>2020,'avgweight']
-"""
-print(bc_weights)
-print(firsts_weights)
-print(seconds_weights)
-"""
+
+#find the mean and std of all weights
 weight_u = data_df['avgweight'].mean()
 weight_std = data_df['avgweight'].std()
+#apply a normal fit to all weights and make a probability density function using 
+#the linspace, mean of all weights, and std of all weights and make the normal dist
+#the x-axis and the pdf the y-axis
 x_all = np.linspace(data_df['avgweight'].min(), data_df['avgweight'].max(), 100000)
 y_all = norm.pdf(x_all, loc = weight_u, scale = weight_std)
-
+#do this for all of the different decade/time periods using their respective linspace,
+#mean, and std
 x1 = np.linspace(bc_weights.min(), bc_weights.max(), 100000)
 bc_pdf1 = norm.pdf(x1, loc = bc_weights.mean(), scale = bc_weights.std())
 y1 = bc_pdf1
@@ -111,15 +111,22 @@ x16 = np.linspace(twentytwenties_weights.min(), twentytwenties_weights.max(), 10
 bc_pdf16 = norm.pdf(x16, loc = twentytwenties_weights.mean(), scale = twentytwenties_weights.std())
 y16 = bc_pdf16
 
+#make separate plots for each group of decades as to not overload on one singular plot 
+#first group of weights are the b.c. games and both time periods before the 1900s
 plt.plot(x1, y1, label= 'B.C. Weights')
 plt.plot(x2, y2, label = '1-1500 Weights')
 plt.plot(x3, y3, label = '1501-1899 Weights')
+#label each axis
 plt.xlabel('Weights')
 plt.ylabel('Probability Density')
+#make a clear title to differentiate it from the rest
 plt.title('Early Board Games')
+#make a lengend for the plot
 plt.legend()
+#show the plot
 plt.show()
 
+#repeat for each group of decades(early 1900s,late 1900s, early 2000s)
 plt.plot(x4, y4, label = "1900s")
 plt.plot(x5, y5, label = "1910s")
 plt.plot(x6, y6, label = "1920s")
@@ -154,7 +161,7 @@ plt.legend()
 plt.show()
 
 
-
+#make one more plot to show all of weights
 plt.plot(x_all, y_all, label = 'All Weights')
 
 plt.title('Fitted Normal Distribution for All Board Game Weights')
@@ -162,4 +169,3 @@ plt.xlabel('Weights')
 plt.ylabel('Probability Density')
 plt.legend()
 plt.show()
-
