@@ -171,3 +171,93 @@ plt.xlabel('Weights')
 plt.ylabel('Probability Density')
 plt.legend()
 plt.show()
+print("All stats (mean, std)")
+print("B.C. stats:\n",bc_weights.mean(),bc_weights.std())
+
+print("1-1500 Stats:\n",firsts_weights.mean(),firsts_weights.std())
+print("1501-1899 Stats:\n",seconds_weights.mean(),seconds_weights.std())
+print("1900s Stats:\n",nineteenhundo_weights.mean(),nineteenhundo_weights.std())
+print("1910s Stats:\n",nineteentens_weights.mean(),nineteentens_weights.std())
+print("1920s Stats:\n",twenties_weights.mean(),twenties_weights.std())
+print("1930s Stats:\n",thirties_weights.mean(),thirties_weights.std())
+print("1940s Stats:\n",fourties_weights.mean(),fourties_weights.std())
+print("1950s Stats:\n",fifties_weights.mean(),fifties_weights.std())
+print("1960s Stats:\n",sixties_weights.mean(),sixties_weights.std())
+print("1970s Stats:\n",seventies_weights.mean(),seventies_weights.std())
+print("1980s Stats:\n",eighties_weights.mean(),eighties_weights.std())
+print("1990s Stats:\n",nineties_weights.mean(),nineties_weights.std())
+print("2000s Stats:\n",twothousands_weights.mean(),twothousands_weights.std())
+print("2010s Stats:\n",twentytens_weights.mean(),twentytens_weights.std())
+print("2020s Stats:\n",twentytwenties_weights.mean(),twentytwenties_weights.std())
+print("All Weights Stats:\n",data_df['avgweight'].mean(),data_df['avgweight'].std())
+
+
+weight_list = []
+unique_years = sorted(data_df['yearpublished'].unique())
+
+for i in range(0,len(unique_years)):
+    alvin = data_df[data_df['yearpublished']==unique_years[i]]
+    simon = alvin['avgweight']
+    theodore = simon.mean()
+    weight_list.append(theodore)
+x01 = unique_years
+y01 = weight_list
+plt.scatter(x01, y01, s=5)
+plt.xlabel('Year Published')
+plt.xlim(right=1)
+plt.ylabel('Weights')
+plt.title('B.C. Board Games')
+plt.show()
+
+
+x02 = unique_years
+y02 = weight_list
+plt.scatter(x02, y02, s=5)
+plt.xlabel('Year Published')
+plt.xlim(left=0,right=1901)
+plt.ylabel('Weights')
+plt.title('Early Board Games')
+plt.show()
+
+
+x03 = unique_years
+y03 = weight_list
+plt.scatter(x03, y03, s=5)
+plt.xlabel('Year Published')
+plt.xlim(left=1899,right=1950)
+plt.ylabel('Weights')
+plt.title('Early 1900s')
+plt.show()
+
+
+
+x04 = unique_years
+y04 = weight_list
+plt.scatter(x04, y04, s=5)
+plt.xlabel('Year Published')
+plt.xlim(left=1950, right = 2000)
+plt.ylabel('Weights')
+plt.title('Late 1900s')
+plt.show()
+
+
+x05 = unique_years
+y05 = weight_list
+plt.scatter(x05, y05, s=5)
+plt.xlabel('Year Published')
+plt.xlim(left=2000, right = 2024)
+plt.ylabel('Weights')
+plt.title('Early 2000s')
+plt.show()
+
+trend =np.polyfit(unique_years, weight_list, 1)
+tline = np.poly1d(trend)
+plt.plot(unique_years,tline(unique_years),c='red',label='Trendline')
+x06 = unique_years
+y06 = weight_list
+plt.scatter(x06, y06, s=2)
+plt.xlabel('Year Published')
+plt.ylabel('Weights')
+plt.title('All Weights')
+plt.legend()
+plt.show()
